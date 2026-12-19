@@ -48,8 +48,8 @@ jobs:
             org.opencontainers.image.source=https://github.com/kurzemnek/machine-bridge
             org.opencontainers.image.licenses=MIT
           annotations: |
-            index,manifest:io.modelcontextprotocol.server.name=io.github.kurzemnek/machine-bridge
-            index,manifest:org.opencontainers.image.source=https://github.com/kurzemnek/machine-bridge
+            manifest:io.modelcontextprotocol.server.name=io.github.kurzemnek/machine-bridge
+            manifest:org.opencontainers.image.source=https://github.com/kurzemnek/machine-bridge
 
       - name: Download and publish via mcp-publisher (GitHub OIDC)
         run: |
