@@ -1,0 +1,43 @@
+[Unit]
+Description=Machine Bridge amoCRM OAuth pilot
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=machine-bridge-auth
+Group=machine-bridge-auth
+UMask=0077
+StateDirectory=machine-bridge-auth
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/machine-bridge-auth
+ExecStart=/usr/bin/python3 -I /opt/machine-bridge-auth/releases/0.5.0-oauth-client-id/machine-bridge.pyz auth-serve --config /etc/machine-bridge-auth/app.json --database /var/lib/machine-bridge-auth/broker-amo.sqlite3 --port 8765
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillSignal=SIGINT
+StandardOutput=null
+StandardError=null
+LimitCORE=0
+LimitNOFILE=128
+MemoryMax=128M
+TasksMax=64
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/machine-bridge-auth /opt/machine-bridge-auth
+ReadWritePaths=/var/lib/machine-bridge-auth
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

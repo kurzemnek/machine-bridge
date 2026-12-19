@@ -1,0 +1,29 @@
+[Unit]
+Description=Machine Bridge OAuth Broker and Hosted Onboarding Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=machine-bridge-hosted
+Group=machine-bridge-reader
+UMask=0077
+KillSignal=SIGINT
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+LimitCORE=0
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadOnlyPaths=/etc/machine-bridge-hosted
+ReadWritePaths=/var/lib/machine-bridge-hosted/broker /var/lib/machine-bridge-hosted/grants /var/lib/machine-bridge-hosted/state /var/lib/machine-bridge-hosted/share
+ExecStart=/usr/bin/python3 -I /opt/machine-bridge/releases/0.8.0/machine-bridge.pyz auth-serve --config /etc/machine-bridge-hosted/app.json --database /var/lib/machine-bridge-hosted/broker/broker.sqlite3 --pairing-policy /etc/machine-bridge-hosted/pairing-policy.json --hosted-db /var/lib/machine-bridge-hosted/grants/hosted.sqlite3 --hosted-state /var/lib/machine-bridge-hosted/state --hosted-share /var/lib/machine-bridge-hosted/share --hosted-group-readable --port 8767
+Restart=on-failure
+RestartSec=5
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

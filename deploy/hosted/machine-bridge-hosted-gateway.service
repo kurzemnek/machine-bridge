@@ -1,0 +1,29 @@
+[Unit]
+Description=Machine Bridge Hosted Remote Analyst & MCP Gateway (Read-Only Reader)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=machine-bridge-hosted-reader
+Group=machine-bridge-reader
+UMask=0077
+KillSignal=SIGINT
+NoNewPrivileges=true
+CapabilityBoundingSet=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+LimitCORE=0
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+InaccessiblePaths=/etc/machine-bridge-hosted /var/lib/machine-bridge-hosted/broker /var/lib/machine-bridge-hosted/state
+ReadOnlyPaths=/var/lib/machine-bridge-hosted/share /var/lib/machine-bridge-hosted/grants
+ExecStart=/usr/bin/python3 -I /opt/machine-bridge/releases/0.8.0/machine-bridge.pyz hosted-serve --hosted-db /var/lib/machine-bridge-hosted/grants/hosted.sqlite3 --share /var/lib/machine-bridge-hosted/share --host amo.kurzemnek.ru --port 8769
+Restart=on-failure
+RestartSec=5
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

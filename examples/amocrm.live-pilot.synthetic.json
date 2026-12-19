@@ -1,0 +1,20 @@
+{
+  "format": "machine-bridge.live-amo-synthetic",
+  "version": 1,
+  "synthetic_only": true,
+  "timezone": "Asia/Yekaterinburg",
+  "currency": "RUB",
+  "period_start": "2026-11-01T00:00:00+05:00",
+  "period_end_exclusive": "2026-11-09T00:00:00+05:00",
+  "deals": [
+    {"key": "a", "created_at": "2026-10-31T23:59:59+05:00", "price": 500, "stage": "open_a", "closed_at": null},
+    {"key": "b", "created_at": "2026-11-01T00:00:00+05:00", "price": 10000, "stage": "open_a", "closed_at": null},
+    {"key": "c", "created_at": "2026-11-02T12:00:00+05:00", "price": 20000, "stage": "open_b", "closed_at": null},
+    {"key": "d", "created_at": "2026-11-03T12:00:00+05:00", "price": 7000, "stage": "won", "closed_at": "2026-11-04T12:00:00+05:00"},
+    {"key": "e", "created_at": "2026-11-04T12:00:00+05:00", "price": 13001, "stage": "won", "closed_at": "2026-11-08T12:00:00+05:00"},
+    {"key": "f", "created_at": "2026-10-30T12:00:00+05:00", "price": 9000, "stage": "won", "closed_at": "2026-11-05T12:00:00+05:00"},
+    {"key": "g", "created_at": "2026-11-05T12:00:00+05:00", "price": 3500, "stage": "lost", "closed_at": "2026-11-06T12:00:00+05:00"},
+    {"key": "h", "created_at": "2026-11-09T00:00:00+05:00", "price": 999, "stage": "lost", "closed_at": "2026-11-09T12:00:00+05:00"}
+  ],
+  "mutation": {"key": "b", "price": 11000, "stage": "won", "closed_at": "2026-11-07T12:00:00+05:00"}
+}

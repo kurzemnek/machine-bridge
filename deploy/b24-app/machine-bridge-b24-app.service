@@ -1,0 +1,49 @@
+[Unit]
+Description=Machine Bridge Bitrix24 Marketplace HTTPS App Handler (kurzemnek.machinebridge)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=machine-bridge-auth
+Group=machine-bridge-auth
+UMask=0077
+WorkingDirectory=/opt/machine-bridge
+ExecStart=/opt/machine-bridge/venv/bin/python -I -m machine_bridge.b24_app --host 127.0.0.1 --port 8769 --config /etc/machine-bridge-auth/b24-app.json
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillSignal=SIGINT
+StandardOutput=null
+StandardError=null
+LimitCORE=0
+LimitNOFILE=128
+MemoryMax=128M
+TasksMax=64
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/machine-bridge-auth /opt/machine-bridge
+InaccessiblePaths=-/var/lib/machine-bridge-auth
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

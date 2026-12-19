@@ -1,0 +1,245 @@
+{
+  "source": "amocrm",
+  "complete": true,
+  "fetched_at": "2026-11-07T12:00:00Z",
+  "account": {
+    "id": 90001,
+    "currency": "RUB",
+    "timezone": "Europe/Moscow",
+    "name": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+  },
+  "pipelines": [
+    {
+      "id": 101,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "_embedded": {
+        "statuses": [
+          {
+            "id": 1011,
+            "sort": 10,
+            "name": "bridge-canary@example.invalid"
+          },
+          {
+            "id": 1012,
+            "sort": 20,
+            "name": "bridge-canary@example.invalid"
+          },
+          {
+            "id": 142,
+            "sort": 30,
+            "name": "bridge-canary@example.invalid"
+          },
+          {
+            "id": 143,
+            "sort": 40,
+            "name": "bridge-canary@example.invalid"
+          }
+        ]
+      }
+    },
+    {
+      "id": 102,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "_embedded": {
+        "statuses": [
+          {
+            "id": 1021,
+            "sort": 10,
+            "name": "bridge-canary@example.invalid"
+          },
+          {
+            "id": 1022,
+            "sort": 20,
+            "name": "bridge-canary@example.invalid"
+          },
+          {
+            "id": 142,
+            "sort": 30,
+            "name": "bridge-canary@example.invalid"
+          },
+          {
+            "id": 143,
+            "sort": 40,
+            "name": "bridge-canary@example.invalid"
+          }
+        ]
+      }
+    }
+  ],
+  "leads": [
+    {
+      "id": 2001,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "pipeline_id": 101,
+      "status_id": 1011,
+      "created_at": 1793494800,
+      "updated_at": 1793498400,
+      "closed_at": null,
+      "price": "1000.00",
+      "custom_fields_values": [
+        {
+          "field_name": "bridge-canary@example.invalid",
+          "values": [
+            {
+              "value": "+70000000000"
+            }
+          ]
+        }
+      ],
+      "notes": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+    },
+    {
+      "id": 2002,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "pipeline_id": 101,
+      "status_id": 1012,
+      "created_at": 1793584800,
+      "updated_at": 1793588400,
+      "closed_at": null,
+      "price": "1250.50",
+      "custom_fields_values": [
+        {
+          "field_name": "bridge-canary@example.invalid",
+          "values": [
+            {
+              "value": "+70000000000"
+            }
+          ]
+        }
+      ],
+      "notes": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+    },
+    {
+      "id": 2003,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "pipeline_id": 101,
+      "status_id": 142,
+      "created_at": 1793674800,
+      "updated_at": 1793678400,
+      "closed_at": 1793678400,
+      "price": "5000.00",
+      "custom_fields_values": [
+        {
+          "field_name": "bridge-canary@example.invalid",
+          "values": [
+            {
+              "value": "+70000000000"
+            }
+          ]
+        }
+      ],
+      "notes": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+    },
+    {
+      "id": 2004,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "pipeline_id": 101,
+      "status_id": 143,
+      "created_at": 1793764800,
+      "updated_at": 1793768400,
+      "closed_at": 1793768400,
+      "price": "800.00",
+      "custom_fields_values": [
+        {
+          "field_name": "bridge-canary@example.invalid",
+          "values": [
+            {
+              "value": "+70000000000"
+            }
+          ]
+        }
+      ],
+      "notes": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+    },
+    {
+      "id": 2005,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "pipeline_id": 102,
+      "status_id": 1021,
+      "created_at": 1793854800,
+      "updated_at": 1793858400,
+      "closed_at": null,
+      "price": "0",
+      "custom_fields_values": [
+        {
+          "field_name": "bridge-canary@example.invalid",
+          "values": [
+            {
+              "value": "+70000000000"
+            }
+          ]
+        }
+      ],
+      "notes": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+    },
+    {
+      "id": 2006,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "pipeline_id": 102,
+      "status_id": 142,
+      "created_at": 1793858400,
+      "updated_at": 1793862000,
+      "closed_at": 1793862000,
+      "price": "25000.99",
+      "custom_fields_values": [
+        {
+          "field_name": "bridge-canary@example.invalid",
+          "values": [
+            {
+              "value": "+70000000000"
+            }
+          ]
+        }
+      ],
+      "notes": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+    },
+    {
+      "id": 2007,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "pipeline_id": 102,
+      "status_id": 142,
+      "created_at": 1793948400,
+      "updated_at": 1793952000,
+      "closed_at": 1793952000,
+      "price": "0.01",
+      "custom_fields_values": [
+        {
+          "field_name": "bridge-canary@example.invalid",
+          "values": [
+            {
+              "value": "+70000000000"
+            }
+          ]
+        }
+      ],
+      "notes": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+    },
+    {
+      "id": 2008,
+      "name": "FAKE_CANARY_Иван_Тестов",
+      "pipeline_id": 102,
+      "status_id": 143,
+      "created_at": 1793952000,
+      "updated_at": 1793955600,
+      "closed_at": 1793955600,
+      "price": "300.10",
+      "custom_fields_values": [
+        {
+          "field_name": "bridge-canary@example.invalid",
+          "values": [
+            {
+              "value": "+70000000000"
+            }
+          ]
+        }
+      ],
+      "notes": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+    }
+  ],
+  "synthetic_canaries": {
+    "name": "FAKE_CANARY_Иван_Тестов",
+    "email": "bridge-canary@example.invalid",
+    "phone": "+70000000000",
+    "secret": "SYNTHETIC_SECRET_NEVER_EXPORT_7cf1"
+  }
+}

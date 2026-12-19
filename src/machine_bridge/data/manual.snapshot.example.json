@@ -1,0 +1,131 @@
+{
+  "format": "machine-bridge.snapshot",
+  "version": 1,
+  "source": "manual",
+  "complete": true,
+  "snapshot_at": "2026-11-07T12:00:00Z",
+  "scope": "manual-example",
+  "currency": "RUB",
+  "timezone": "UTC",
+  "pipelines": [
+    {
+      "id": "56e7e1a0a41aa7ea504479314799d6ba11c89eeda4088ed65adb843e30c56c07",
+      "stages": [
+        {
+          "id": "ba3adf44256c8afe26f3daaf5e0fb822d947df2bd0426eb696f516318a2655f5",
+          "outcome": "open",
+          "sort_order": 10
+        },
+        {
+          "id": "2511ec26ef90782c62846a48ebf82ae85bc2dfd62166e9bcbb2bb879b1568064",
+          "outcome": "won",
+          "sort_order": 30
+        },
+        {
+          "id": "dc69854b0dd06e5a831daf3c9b5a345df07014e42fe3c3936071d63a667695b4",
+          "outcome": "lost",
+          "sort_order": 40
+        }
+      ]
+    },
+    {
+      "id": "9ea0e88c95d0aca65a7cf636708c02134b493f53cc601637a9a8f675c69b7165",
+      "stages": [
+        {
+          "id": "c1dd8a94b8a497123fb1d8f817dd86829f0b2300f29cb9c0f17ebcd41be5ba37",
+          "outcome": "open",
+          "sort_order": 10
+        },
+        {
+          "id": "39a29fa48b3633e9d323e04e8c9dc75b1a893e16152f734775a592cb391de7ed",
+          "outcome": "open",
+          "sort_order": 20
+        },
+        {
+          "id": "43338e3999c7a42a2b9a05bf46904a37903a20a253e0d92a300425825af101aa",
+          "outcome": "won",
+          "sort_order": 30
+        },
+        {
+          "id": "049de15163f47eb0398f5ca05e39e95d736e172e6e2780f7c5e4f390a2bf0ff3",
+          "outcome": "lost",
+          "sort_order": 40
+        }
+      ]
+    }
+  ],
+  "deals": [
+    {
+      "id": "101ee9ee9c3c306269e46a9aa6953fefb8521cbf5ef780dbd463c2999e49b0e4",
+      "pipeline_id": "9ea0e88c95d0aca65a7cf636708c02134b493f53cc601637a9a8f675c69b7165",
+      "stage_id": "c1dd8a94b8a497123fb1d8f817dd86829f0b2300f29cb9c0f17ebcd41be5ba37",
+      "created_at": 1793494800,
+      "updated_at": 1793498400,
+      "closed_at": null,
+      "budget_minor": 100000
+    },
+    {
+      "id": "2ca78bafdfe6692b5b8395e45887f224777387434cb3414c04f88dc85ff3282e",
+      "pipeline_id": "56e7e1a0a41aa7ea504479314799d6ba11c89eeda4088ed65adb843e30c56c07",
+      "stage_id": "2511ec26ef90782c62846a48ebf82ae85bc2dfd62166e9bcbb2bb879b1568064",
+      "created_at": 1793858400,
+      "updated_at": 1793862000,
+      "closed_at": 1793862000,
+      "budget_minor": 2500099
+    },
+    {
+      "id": "46c8a5ef35973ac42d284361144dbee633610fd5c1bee847edfdc3362d51fb88",
+      "pipeline_id": "56e7e1a0a41aa7ea504479314799d6ba11c89eeda4088ed65adb843e30c56c07",
+      "stage_id": "2511ec26ef90782c62846a48ebf82ae85bc2dfd62166e9bcbb2bb879b1568064",
+      "created_at": 1793948400,
+      "updated_at": 1793952000,
+      "closed_at": 1793952000,
+      "budget_minor": 1
+    },
+    {
+      "id": "6445d61fece65e57f2da13aa07938847f1f44bd0d3b4e5ec96ecb82487a32f5e",
+      "pipeline_id": "9ea0e88c95d0aca65a7cf636708c02134b493f53cc601637a9a8f675c69b7165",
+      "stage_id": "39a29fa48b3633e9d323e04e8c9dc75b1a893e16152f734775a592cb391de7ed",
+      "created_at": 1793584800,
+      "updated_at": 1793588400,
+      "closed_at": null,
+      "budget_minor": 125050
+    },
+    {
+      "id": "9bbdfbbe5f2d532f8e90d9fe297a92d36f7cd4f3ce5c95630f039cac32182a05",
+      "pipeline_id": "9ea0e88c95d0aca65a7cf636708c02134b493f53cc601637a9a8f675c69b7165",
+      "stage_id": "43338e3999c7a42a2b9a05bf46904a37903a20a253e0d92a300425825af101aa",
+      "created_at": 1793674800,
+      "updated_at": 1793678400,
+      "closed_at": 1793678400,
+      "budget_minor": 500000
+    },
+    {
+      "id": "e8540c95cad94384c4312ae7a90c39f4acd562d1685b9e53a867785f9c7912c2",
+      "pipeline_id": "56e7e1a0a41aa7ea504479314799d6ba11c89eeda4088ed65adb843e30c56c07",
+      "stage_id": "dc69854b0dd06e5a831daf3c9b5a345df07014e42fe3c3936071d63a667695b4",
+      "created_at": 1793952000,
+      "updated_at": 1793955600,
+      "closed_at": 1793955600,
+      "budget_minor": 30010
+    },
+    {
+      "id": "ee8a1f2ea85071da3f5275a3353677c7d36d48c8adbae524baa1d52c83da24b6",
+      "pipeline_id": "9ea0e88c95d0aca65a7cf636708c02134b493f53cc601637a9a8f675c69b7165",
+      "stage_id": "049de15163f47eb0398f5ca05e39e95d736e172e6e2780f7c5e4f390a2bf0ff3",
+      "created_at": 1793764800,
+      "updated_at": 1793768400,
+      "closed_at": 1793768400,
+      "budget_minor": 80000
+    },
+    {
+      "id": "ff7f98ba78b99eb0da84c48d31aabfd10bd6548dcd79976bd536c5c63201c067",
+      "pipeline_id": "56e7e1a0a41aa7ea504479314799d6ba11c89eeda4088ed65adb843e30c56c07",
+      "stage_id": "ba3adf44256c8afe26f3daaf5e0fb822d947df2bd0426eb696f516318a2655f5",
+      "created_at": 1793854800,
+      "updated_at": 1793858400,
+      "closed_at": null,
+      "budget_minor": 0
+    }
+  ]
+}

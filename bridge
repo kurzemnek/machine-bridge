@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+bridge_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$bridge_dir/src${PYTHONPATH:+:$PYTHONPATH}"
+if [[ -x "$bridge_dir/.venv/bin/python" ]]; then
+  exec "$bridge_dir/.venv/bin/python" -m machine_bridge "$@"
+fi
+exec python3 -m machine_bridge "$@"

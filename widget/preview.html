@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Машинный мост — локальный макет настройки</title>
+<style>
+body{margin:0;background:#edf1f4;font:14px/1.5 Arial,sans-serif;color:#243440}main{max-width:960px;margin:32px auto;background:#fff;border:1px solid #d7dee2}.preview-note{max-width:960px;margin:20px auto;color:#435461;padding:0 16px}.native-header{border-bottom:1px solid #e0e5e8;padding:22px 28px;display:flex;gap:18px;align-items:center}.native-header img{width:86px;height:auto}.native-header h1{font-size:20px;margin:0 0 4px}.native-header p{margin:0;color:#5d6a73}.native-layout{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:24px 28px}.native-sidebar{color:#60717b;font-size:13px}.native-sidebar p{margin:0 0 12px}.native-sidebar a{color:#0876b5}.native-footer{border-top:1px solid #e0e5e8;padding:18px 28px;display:flex;justify-content:space-between}.native-footer button{font:inherit;padding:8px 18px;background:#fff;border:1px solid #c9d2d8;border-radius:3px;color:#243440}.native-footer button:last-child{background:#1177ad;color:#fff;border-color:#1177ad}.preview-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.preview-controls select{font:inherit;padding:5px}#preview-settings{min-width:0}@media(max-width:620px){main{margin:16px}.native-layout{grid-template-columns:1fr;padding:20px;gap:16px}.native-sidebar{border-bottom:1px solid #e0e5e8;padding-bottom:12px}.native-header{padding:18px 20px}.native-footer{padding:16px 20px}}
+
+body[data-theme="dark"]{background:#0b202c;color:#e6f0f5;color-scheme:dark}
+body[data-theme="dark"] main{background:#163244;border-color:#3e586a}
+body[data-theme="dark"] .native-header,body[data-theme="dark"] .native-footer{border-color:#3e586a}
+body[data-theme="dark"] .native-header p,body[data-theme="dark"] .native-sidebar,body[data-theme="dark"] .preview-note{color:#c4d7e0}
+body[data-theme="dark"] .native-sidebar a{color:#8ad5ff}
+body[data-theme="dark"] .native-footer button{background:#24495d;color:#f1f7fa;border-color:#7797aa}
+body[data-theme="dark"] .native-footer button:last-child{background:#1177ad;color:#fff;border-color:#1177ad}
+body[data-theme="dark"] .preview-controls select{background:#102a3a;color:#f1f7fa;border:1px solid #7797aa}
+</style>
+<p class="preview-note">Локальный макет. Ответы сервиса вымышлены; запросы в amoCRM и на сервер не отправляются.</p>
+<main>
+  <header class="native-header"><img src="images/logo_main.png" alt=""><div><h1>Машинный мост</h1><p>Данные CRM для AI-аналитика</p></div></header>
+  <div class="native-layout"><aside class="native-sidebar"><p>Информация об интеграции</p><p id="native-rating">Рейтинг и отзывы amoCRM<br>Системный блок сохранён</p><a href="mailto:v@kurzemnek.ru">Поддержка</a></aside><div id="preview-settings"></div></div>
+  <footer class="native-footer"><button id="native-disable" type="button">Отключить</button><button id="native-save" type="button">Сохранить</button></footer>
+</main>
+<div class="preview-note preview-controls"><label>Сценарий <select id="preview-scenario"><option value="success">Код выдан</option><option value="short">Истечение через 3 секунды</option><option value="network">Ошибка соединения</option><option value="auth">Ошибка доступа</option><option value="invalid">Некорректный ответ</option></select></label><label>Язык <select id="preview-language"><option value="ru">Русский</option><option value="en">English</option></select></label><label>Тема amoCRM <select id="preview-theme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label><span id="preview-native-status" role="status"></span></div>
+<script src="preview-adapter.js"></script>
+<script src="script.js"></script>
+</html>

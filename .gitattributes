@@ -1,0 +1,2 @@
+# Match Monster's CSV writer on every checkout; keep hashes reproducible.
+*.csv text eol=crlf

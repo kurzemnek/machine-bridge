@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      databasePath:
+        type: string
+        default: /app/demo.sqlite3
+        description: Path to the published read-only Machine Bridge SQLite analytics database
+  commandFunction: |-
+    (config) => ({
+      command: 'machine-bridge',
+      args: ['mcp', '--database', config.databasePath || '/app/demo.sqlite3']
+    })

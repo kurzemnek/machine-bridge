@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Машинный мост · Подключение данных</title>
+  <link rel="stylesheet" href="/setup.css">
+  <script src="/setup.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Машинный мост"><span class="brand-mark">м<span>м</span></span><span>Машинный<br> мост</span></a>
+    <div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav><a class="active" href="#connection"><span>01</span> Подключение</a><a href="#database"><span>02</span> Витрина данных</a><a href="#analyst"><span>03</span> Агент-аналитик</a></nav>
+    <div class="sidebar-note"><span class="small-dot"></span> Локальный стенд<br><small>Обработчик работает на этом компьютере или сервере.</small></div>
+  </aside>
+  <main>
+    <header><span class="eyebrow">ДАННЫЕ → АНАЛИТИКА</span><span class="pill" id="mode-pill">Подключение…</span></header>
+    <section class="intro" id="connection"><p class="kicker">ВАШИ ДАННЫЕ. ПОНЯТНЫЙ ДОСТУП.</p><h1>Соедините CRM<br>с вашим аналитиком<span>.</span></h1><p class="lead">Мост готовит отдельную витрину данных.<br>Аналитик получает схему и может выполнять расчёты.</p></section>
+    <div class="banner" id="demo-banner" hidden><span class="banner-icon">Т</span><div><strong>Демонстрация на вымышленных данных</strong><p>Настоящая CRM не подключена. Этот режим позволяет проверить обработчик и расчёты.</p></div></div>
+    <div class="banner warning" id="locked-banner" hidden><span class="banner-icon">!</span><div><strong>Откройте панель по персональной ссылке</strong><p>Ссылка сохранена установщиком в приватном файле. Обычный адрес панели не открывает доступ к настройкам.</p></div></div>
+    <section class="card connection-card"><div><div class="section-label">ИСТОЧНИК ДАННЫХ</div><h2 id="source-title">Подготовка подключения</h2><p id="source-description">Проверяем состояние обработчика.</p><div class="connection-actions" id="live-actions" hidden><label class="button secondary file-label">Загрузить приглашение<input id="invitation-file" type="file" accept="application/json,.json"></label><button class="button primary" id="authorize-button" disabled>Разрешить доступ в amoCRM ↗</button><button class="button secondary" id="check-button" disabled>Проверить подключение</button></div></div><div class="connection-state"><span class="status-dot" id="status-dot"></span><span id="phase-label">Проверяем…</span></div></section>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    <section class="card pairing-card" id="pairing-card" hidden>
+      <h2>Свяжите установку с amoCRM</h2>
+      <p>В настройках «Машинного моста» в amoCRM выберите свои ресурсы и получите код установки. Введите его здесь и подтвердите валюту бюджетов.</p>
+      <form id="pairing-form">
+        <label for="pairing-code">Одноразовый код из amoCRM</label>
+        <input id="pairing-code" name="pairing-code" type="text" required minlength="32" maxlength="256" autocomplete="off" spellcheck="false" aria-describedby="pairing-help">
+        <span id="pairing-help">Код действует 10 минут. Никому не пересылайте его.</span>
+        <label for="pairing-currency">Валюта бюджетов сделок</label>
+        <select id="pairing-currency" required><option value="">Выберите валюту</option><option value="RUB">Российский рубль · RUB</option><option value="USD">Доллар США · USD</option><option value="EUR">Евро · EUR</option></select>
+        <button class="button primary" id="pairing-button" type="submit">Связать эту установку</button>
+      </form>
+      <p id="pairing-result" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card manual-card" id="manual-card" hidden>
+      <div class="section-label">РУЧНАЯ ВЫГРУЗКА</div><h2>Загрузите CSV после обработки Монстром</h2>
+      <p>Файл обрабатывается вашим установленным Мостом. Выберите аналитические колонки и укажите смысл этапов. Остальные поля будут отброшены.</p>
+      <div class="manual-grid">
+        <label>Подготовленный CSV<input id="manual-file" type="file" accept=".csv,text/csv"></label>
+        <label>Разделитель<select id="manual-delimiter"><option value=";">Точка с запятой ;</option><option value=",">Запятая ,</option><option value="tab">Табуляция</option></select></label>
+        <label>Валюта бюджетов<select id="manual-currency"><option>RUB</option><option>USD</option><option>EUR</option></select></label>
+        <label>Часовой пояс дат<input id="manual-timezone" value="Europe/Moscow" maxlength="100"></label>
+        <label>Формат дат<select id="manual-time-format"><option value="dmy">ДД.ММ.ГГГГ ЧЧ:ММ:СС</option><option value="iso8601">ISO 8601 с часовым поясом</option><option value="unix">Unix — секунды UTC</option></select></label>
+        <label>Десятичный разделитель<select id="manual-decimal"><option value=",">Запятая: 1250,50</option><option value=".">Точка: 1250.50</option></select></label>
+        <label>Дата данных, UTC<input id="manual-snapshot" type="datetime-local" step="1"></label>
+        <label>Код набора данных<input id="manual-scope" value="manual-main" pattern="[A-Za-z0-9_-]{1,128}" maxlength="128"><small>Постоянный код одной выгрузки. Сохраняйте его при обновлении.</small></label>
+      </div>
+      <p class="subtle" id="manual-file-status">Поддерживается UTF-8 CSV до 16 МиБ. Excel сначала обработайте Монстром.</p>
+      <div class="manual-grid" id="manual-columns"></div>
+      <div id="manual-stages"></div>
+      <label class="manual-confirm"><input id="manual-complete" type="checkbox"><span>Это полная выгрузка выбранного набора. При загрузке она заменит предыдущие данные целиком.</span></label>
+      <button class="button primary" id="manual-import-button" disabled>Проверить и загрузить</button>
+      <p class="subtle" id="manual-notice" role="status" aria-live="polite"></p>
+    </section>
+    <section id="database"><div class="section-heading"><h2>Витрина данных</h2><button class="button secondary" id="sync-button" disabled>↻ Обновить сейчас</button></div><div class="metrics"><article class="metric"><span>Сделок в витрине</span><strong id="deal-count">—</strong><small>Последний успешный снимок</small></article><article class="metric"><span>Последнее обновление</span><strong class="date-value" id="last-success">—</strong><small id="freshness">Данные ещё не загружены</small></article><article class="metric"><span>Следующее обновление</span><strong class="date-value" id="next-attempt">—</strong><small id="schedule">Пока приложение запущено</small></article></div><div class="privacy-note"><span>✓</span><p>Контакты, переписка и CRM-токены исключены из аналитической витрины. При ошибке обновления сохраняется предыдущий успешный снимок.</p></div></section>
+    <section class="card analyst-card" id="analyst"><div><div class="section-label">СЛЕДУЮЩИЙ ШАГ</div><h2>Подключите агента-аналитика</h2><p id="analyst-description">Сначала дождитесь загрузки данных. Затем скачайте настройки подключения к вашей витрине.</p><p class="subtle" id="component-note"></p></div><button class="button primary" id="download-button" disabled>Скачать настройки ↗</button></section>
+    <footer>Машинный мост <span>Локальный пилот · Без публикации в интернете</span></footer>
+  </main>
+</body>
+</html>

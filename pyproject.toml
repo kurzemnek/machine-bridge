@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "machine-bridge"
+version = "0.8.0"
+description = "Машинный мост — CRM analytics processor and restricted analyst access"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==2.3.0"]
+
+[project.scripts]
+machine-bridge = "machine_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+machine_bridge = ["data/*.json", "data/*.html", "data/*.js", "data/*.css", "data/*.csv"]

@@ -1,0 +1,41 @@
+{
+  "widget": {
+    "name": "widget.name",
+    "description": "widget.description",
+    "short_description": "widget.short_description",
+    "version": "0.6.3",
+    "interface_version": 2,
+    "init_once": false,
+    "locale": [
+      "ru",
+      "en"
+    ],
+    "installation": true,
+    "support": {
+      "link": "https://kurzemnek.ru/tools/bridge/amocrm",
+      "email": "v@kurzemnek.ru"
+    }
+  },
+  "locations": [
+    "settings"
+  ],
+  "tour": {
+    "is_tour": true,
+    "tour_images": {
+      "ru": [
+        "/images/tour.png"
+      ],
+      "en": [
+        "/images/tour.png"
+      ]
+    },
+    "tour_description": "widget.tour_description"
+  },
+  "settings": {
+    "bridge_panel": {
+      "name": "settings.bridge_panel",
+      "type": "custom",
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "widget": {
+    "name": "Machine Bridge",
+    "description": "Connect an anonymized amoCRM deals and pipelines analytics mart to your AI analyst on your own server (Self-Hosted On-Premise) without exposing contacts or messages.",
+    "short_description": "Self-hosted CRM analytics for AI",
+    "tour_description": "Choose the deal budget currency, generate a one-time 10-minute installation code, and complete authorization in your own Machine Bridge installation panel."
+  },
+  "settings": {
+    "bridge_panel": "Connect Machine Bridge"
+  },
+  "bridge": {
+    "title": "Connect Machine Bridge",
+    "intro": "Prepare an anonymized amoCRM analytics database for your AI analyst on your own server (Self-Hosted On-Premise). Choose the deal budget currency and generate a one-time installation code.",
+    "currency": "Deal budget currency",
+    "currency_choose": "Choose a currency",
+    "rub": "RUB — Russian ruble",
+    "usd": "USD — US dollar",
+    "eur": "EUR — euro",
+    "currency_help": "Choose the currency used for deal budgets in this amoCRM account.",
+    "currency_required": "Choose the deal budget currency before continuing.",
+    "request": "Get installation code",
+    "requesting": "Getting code…",
+    "waiting": "Verifying the account and preparing an installation code…",
+    "code": "Installation code",
+    "copy": "Copy",
+    "copied": "Code copied. Paste it into your installation panel.",
+    "copy_manual": "Code selected. Press Ctrl+C or ⌘C to copy it.",
+    "account": "Account:",
+    "expires": "Code expires in",
+    "ready": "Your code is ready. Open your installation panel.",
+    "next": "Open your Machine Bridge installation panel, choose the amoCRM connection, and paste this code.",
+    "oauth_next": "The panel will ask you to authorize access in amoCRM. Complete the connection in the window that opens.",
+    "expired": "This code has expired. Request a new code and paste it into your installation panel.",
+    "auth_error": "Account access could not be verified. Reopen the integration settings and try again.",
+    "rate_error": "Too many requests. Wait a moment and try again.",
+    "network_error": "Request failed. Check your connection and try again. If the issue persists, contact v@kurzemnek.ru.",
+    "invalid_response": "The server response could not be verified. Try again. If the issue persists, contact v@kurzemnek.ru."
+  }
+}

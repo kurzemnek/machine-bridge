@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "delimiter": ";",
+  "scope": "manual-example",
+  "currency": "RUB",
+  "timezone": "UTC",
+  "snapshot_at": "2026-11-07T12:00:00Z",
+  "complete": true,
+  "columns": {
+    "id": 0,
+    "pipeline": 1,
+    "stage": 2,
+    "created_at": 3,
+    "updated_at": 4,
+    "closed_at": 5,
+    "budget": 6
+  },
+  "timestamp_format": "dmy",
+  "decimal_separator": ",",
+  "outcomes": [
+    {
+      "pipeline": "Основная",
+      "stage": "Новая",
+      "outcome": "open",
+      "sort_order": 10
+    },
+    {
+      "pipeline": "Основная",
+      "stage": "В работе",
+      "outcome": "open",
+      "sort_order": 20
+    },
+    {
+      "pipeline": "Основная",
+      "stage": "Успех",
+      "outcome": "won",
+      "sort_order": 30
+    },
+    {
+      "pipeline": "Основная",
+      "stage": "Потеря",
+      "outcome": "lost",
+      "sort_order": 40
+    },
+    {
+      "pipeline": "Повторная",
+      "stage": "Новая",
+      "outcome": "open",
+      "sort_order": 10
+    },
+    {
+      "pipeline": "Повторная",
+      "stage": "В работе",
+      "outcome": "open",
+      "sort_order": 20
+    },
+    {
+      "pipeline": "Повторная",
+      "stage": "Успех",
+      "outcome": "won",
+      "sort_order": 30
+    },
+    {
+      "pipeline": "Повторная",
+      "stage": "Потеря",
+      "outcome": "lost",
+      "sort_order": 40
+    }
+  ]
+}

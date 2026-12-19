@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.bridge-state/
+build/
+dist/
+*.sqlite3
+*.env
+*secret*

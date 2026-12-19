@@ -1,0 +1,47 @@
+.machine-bridge-widget{
+  --mbw-surface:#fff;--mbw-text:#243440;--mbw-muted:#485c68;--mbw-border:#7a8c98;
+  --mbw-field:#fff;--mbw-button:#fff;--mbw-button-hover:#edf2f4;--mbw-button-active:#dce5e9;
+  --mbw-disabled-bg:#e5ecef;--mbw-disabled-text:#4c5f6c;--mbw-disabled-border:#96a6b1;
+  --mbw-accent:#167562;--mbw-accent-hover:#115c4e;--mbw-accent-active:#0c4b3f;--mbw-accent-text:#fff;
+  --mbw-focus:#167562;--mbw-success:#235c4d;--mbw-error:#a12823;
+  --mbw-selection:#c9e9df;--mbw-selection-text:#173d33;
+  color-scheme:light;background-color:var(--mbw-surface);color:var(--mbw-text);font-family:inherit;font-size:14px;line-height:1.5;max-width:640px;padding:12px 0 20px;box-sizing:border-box
+}
+.machine-bridge-widget[data-mbw-theme="dark"]{
+  --mbw-surface:#163244;--mbw-text:#f1f7fa;--mbw-muted:#c4d7e0;--mbw-border:#7797aa;
+  --mbw-field:#102a3a;--mbw-button:#24495d;--mbw-button-hover:#315c70;--mbw-button-active:#3c6b7d;
+  --mbw-disabled-bg:#213e50;--mbw-disabled-text:#b8cbd7;--mbw-disabled-border:#7797aa;
+  --mbw-accent:#70e6ca;--mbw-accent-hover:#9aefd9;--mbw-accent-active:#53c6ac;--mbw-accent-text:#0b3027;
+  --mbw-focus:#70e6ca;--mbw-success:#9aefd9;--mbw-error:#ffb4ad;
+  --mbw-selection:#abdccc;--mbw-selection-text:#123d32;color-scheme:dark
+}
+.machine-bridge-widget *{box-sizing:border-box}
+.machine-bridge-widget [hidden]{display:none!important}
+.machine-bridge-widget .mbw-title{font-size:20px;line-height:1.3;font-weight:600;margin:0 0 10px;color:var(--mbw-text)}
+.machine-bridge-widget .mbw-intro{margin:0 0 24px;max-width:62ch;color:var(--mbw-text)}
+.machine-bridge-widget .mbw-description{display:block;color:var(--mbw-muted);font-size:13px;margin:4px 0 0}
+.machine-bridge-widget .mbw-currency-label{display:flex;flex-direction:column;gap:7px;font-weight:600;max-width:340px;color:var(--mbw-text)}
+.machine-bridge-widget select,.machine-bridge-widget .mbw-code{font:inherit;color:var(--mbw-text);background:var(--mbw-field);border:1px solid var(--mbw-border);border-radius:3px;min-height:40px;padding:8px 10px;width:100%;min-width:0;caret-color:var(--mbw-text);color-scheme:inherit}
+.machine-bridge-widget select option{background:var(--mbw-field);color:var(--mbw-text)}
+.machine-bridge-widget .mbw-currency-label select{font-weight:400}
+.machine-bridge-widget button{font:inherit;min-height:40px;padding:8px 14px;border:1px solid var(--mbw-border);border-radius:3px;background:var(--mbw-button);color:var(--mbw-text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background-color .15s ease}
+.machine-bridge-widget button:hover{background:var(--mbw-button-hover)}
+.machine-bridge-widget button:active{background:var(--mbw-button-active)}
+.machine-bridge-widget .mbw-primary{margin-top:20px;background:var(--mbw-accent);border-color:var(--mbw-accent);color:var(--mbw-accent-text);font-weight:600}
+.machine-bridge-widget .mbw-primary:hover:hover{background:var(--mbw-accent-hover);border-color:var(--mbw-accent-hover)}
+.machine-bridge-widget .mbw-primary:active:active{background:var(--mbw-accent-active);border-color:var(--mbw-accent-active)}
+.machine-bridge-widget button:disabled,.machine-bridge-widget .mbw-primary:disabled,.machine-bridge-widget select:disabled,.machine-bridge-widget input:disabled{cursor:default;color:var(--mbw-disabled-text);background:var(--mbw-disabled-bg);border-color:var(--mbw-disabled-border);opacity:1}
+.machine-bridge-widget :is(button,input,select,a):focus-visible{outline:2px solid var(--mbw-focus);outline-offset:3px}
+.machine-bridge-widget .mbw-result{margin-top:24px;padding-top:20px;border-top:1px solid var(--mbw-border)}
+.machine-bridge-widget .mbw-account{margin:0 0 14px;font-size:13px;overflow-wrap:anywhere;color:var(--mbw-text)}
+.machine-bridge-widget .mbw-code-label{display:block;font-weight:600;color:var(--mbw-text)}
+.machine-bridge-widget .mbw-code-row{display:flex;gap:8px;margin-top:7px}
+.machine-bridge-widget .mbw-code{font-family:ui-monospace,monospace;font-size:16px;letter-spacing:.04em;flex:1}
+.machine-bridge-widget .mbw-copy{flex:none}
+.machine-bridge-widget .mbw-expiry{font-variant-numeric:tabular-nums;color:var(--mbw-muted);font-size:13px;margin:7px 0 18px}
+.machine-bridge-widget .mbw-next{margin:0 0 6px;max-width:62ch;color:var(--mbw-text)}
+.machine-bridge-widget .mbw-status{margin:18px 0 0;min-height:1.5em;color:var(--mbw-success);overflow-wrap:anywhere}
+.machine-bridge-widget .mbw-status-error{color:var(--mbw-error)}
+.machine-bridge-widget ::selection{background:var(--mbw-selection);color:var(--mbw-selection-text)}
+@media(max-width:420px){.machine-bridge-widget .mbw-code-row{flex-direction:column}.machine-bridge-widget .mbw-copy{align-self:flex-start}.machine-bridge-widget .mbw-primary{width:100%}}
+@media(prefers-reduced-motion:reduce){.machine-bridge-widget button{transition:none}}
