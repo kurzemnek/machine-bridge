@@ -1,6 +1,7 @@
 # Machine Bridge (`Машинный мост`) — Zero-PII Self-Hosted MCP Gateway for CRM & 1C ERP
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Glama MCP Score](https://glama.ai/mcp/servers/kurzemnek/machine-bridge/badges/score.svg)](https://glama.ai/mcp/servers/kurzemnek/machine-bridge)
 [![Bitrix24.Market](https://img.shields.io/badge/Bitrix24.Market-kurzemnek.machinebridge-2fc6f6)](https://www.bitrix24.ru/apps/app/kurzemnek.machinebridge/)
 [![Canonical Docs](https://img.shields.io/badge/Docs-kurzemnek.ru%2Ftools%2Fbridge-4338ca)](https://kurzemnek.ru/tools/bridge)
 
@@ -73,6 +74,12 @@ machine-bridge mcp --database ./.bridge-demo/analytics/demo.sqlite3
 ```bash
 PYTHONPATH=src python3 -W error::ResourceWarning -m unittest discover -s tests
 ```
+
+### Online Inspection on Glama MCP Directory
+
+You can inspect **Machine Bridge** on [Glama MCP Directory](https://glama.ai/mcp/servers/kurzemnek/machine-bridge) to:
+- browse the server's read-only schema and query tools (`bridge_schema`, `bridge_query`) and check its quality score;
+- test the server online over its synthetic demo SQLite snapshot using [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
