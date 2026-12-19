@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.kurzemnek/machine-bridge",
-  "description": "Zero-PII Self-Hosted MCP analytics gateway for Bitrix24, amoCRM, 1C, MoySklad, RetailCRM, YCLIENTS, Megaplan & GetCourse.",
-  "status": "active",
+  "title": "Machine Bridge (CRM & 1C Zero-PII Analytics)",
+  "description": "Zero-PII self-hosted SQLite MCP gateway for Bitrix24, amoCRM, 1C, MoySklad, RetailCRM & GetCourse.",
   "websiteUrl": "https://kurzemnek.ru/tools/bridge",
   "repository": {
     "url": "https://github.com/kurzemnek/machine-bridge",

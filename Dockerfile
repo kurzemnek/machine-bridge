@@ -1,5 +1,10 @@
 FROM python:3.12-slim
 
+LABEL io.modelcontextprotocol.server.name="io.github.kurzemnek/machine-bridge"
+LABEL org.opencontainers.image.source="https://github.com/kurzemnek/machine-bridge"
+LABEL org.opencontainers.image.description="Zero-PII self-hosted SQLite MCP gateway for Bitrix24, amoCRM, 1C, MoySklad, RetailCRM & GetCourse"
+LABEL org.opencontainers.image.licenses="MIT"
+
 WORKDIR /app
 COPY pyproject.toml requirements-mcp.lock ./
 COPY src ./src
