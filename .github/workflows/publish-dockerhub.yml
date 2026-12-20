@@ -1,0 +1,209 @@
+name: Publish Images & Overviews to Docker Hub
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Which repository to build & push"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - machine-bridge
+          - freefunnel
+      machine_bridge_version:
+        description: "Version tag for kurzemnek/machine-bridge"
+        required: true
+        default: "0.8.0"
+        type: string
+      freefunnel_version:
+        description: "Version tag for kurzemnek/freefunnel"
+        required: true
+        default: "1.3.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-machine-bridge:
+    name: Build & Push kurzemnek/machine-bridge
+    if: >-
+      github.event_name != 'workflow_dispatch'
+      && github.repository == 'kurzemnek/machine-bridge'
+      || (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'machine-bridge'))
+    runs-on: ubuntu-latest
+    env:
+      MB_VERSION: ${{ inputs.machine_bridge_version || '0.8.0' }}
+    steps:
+      - name: Checkout current repository
+        uses: actions/checkout@v4
+        with:
+          path: current
+
+      - name: Checkout kurzemnek/machine-bridge source (if triggered from release hub)
+        if: github.repository != 'kurzemnek/machine-bridge'
+        uses: actions/checkout@v4
+        with:
+          repository: kurzemnek/machine-bridge
+          ref: main
+          path: mb-src
+
+      - name: Prepare build context
+        run: |
+          if [ -f current/Dockerfile ] && [ "${GITHUB_REPOSITORY}" = "kurzemnek/machine-bridge" ]; then
+            ln -s "$PWD/current" "$PWD/context-mb"
+          else
+            ln -s "$PWD/mb-src" "$PWD/context-mb"
+          fi
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push kurzemnek/machine-bridge
+        uses: docker/build-push-action@v6
+        with:
+          context: ./context-mb
+          file: ./context-mb/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            kurzemnek/machine-bridge:${{ env.MB_VERSION }}
+            kurzemnek/machine-bridge:0.8
+            kurzemnek/machine-bridge:latest
+          labels: |
+            org.opencontainers.image.title=Machine Bridge
+            org.opencontainers.image.version=${{ env.MB_VERSION }}
+            org.opencontainers.image.url=https://kurzemnek.ru/tools/bridge
+            org.opencontainers.image.documentation=https://kurzemnek.ru/tools/bridge
+            org.opencontainers.image.source=https://github.com/kurzemnek/machine-bridge
+            org.opencontainers.image.vendor=Valery Kurzemnek (kurzemnek.ru)
+            org.opencontainers.image.licenses=MIT
+          cache-from: type=gha,scope=machine-bridge
+          cache-to: type=gha,mode=max,scope=machine-bridge
+
+      - name: Sync Docker Hub Overview (README-machine-bridge.md)
+        if: hashFiles('current/README-machine-bridge.md', 'current/dockerhub/README-machine-bridge.md', 'context-mb/README.md') != ''
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: kurzemnek/machine-bridge
+          short-description: "Zero-PII Self-Hosted SQLite & MCP gateway for Bitrix24, amoCRM, 1C, MoySklad & RetailCRM (MIT)"
+          readme-filepath: ${{ hashFiles('current/README-machine-bridge.md') != '' && 'current/README-machine-bridge.md' || (hashFiles('current/dockerhub/README-machine-bridge.md') != '' && 'current/dockerhub/README-machine-bridge.md' || 'context-mb/README.md') }}
+
+  publish-freefunnel:
+    name: Build & Push kurzemnek/freefunnel
+    if: >-
+      github.event_name != 'workflow_dispatch'
+      && github.repository == 'kurzemnek/freefunnel'
+      || (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'freefunnel'))
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: builder
+            dockerfile: apps/builder/docker/Dockerfile
+            primary: true
+          - component: worker
+            dockerfile: apps/worker/docker/Dockerfile
+            primary: false
+          - component: realtime
+            dockerfile: apps/realtime/docker/Dockerfile
+            primary: false
+          - component: mcp-server
+            dockerfile: apps/mcp-server/docker/Dockerfile
+            primary: false
+          - component: javascript-executor
+            dockerfile: apps/javascript-executor/docker/Dockerfile
+            primary: false
+    env:
+      FF_VERSION: ${{ inputs.freefunnel_version || '1.3.0' }}
+    steps:
+      - name: Checkout current repository
+        uses: actions/checkout@v4
+        with:
+          path: current
+
+      - name: Checkout kurzemnek/freefunnel source (if triggered from release hub)
+        if: github.repository != 'kurzemnek/freefunnel'
+        uses: actions/checkout@v4
+        with:
+          repository: kurzemnek/freefunnel
+          ref: main
+          path: ff-src
+
+      - name: Prepare build context and tags
+        id: meta
+        run: |
+          if [ -d current/apps ] && [ "${GITHUB_REPOSITORY}" = "kurzemnek/freefunnel" ]; then
+            ln -s "$PWD/current" "$PWD/context-ff"
+          else
+            ln -s "$PWD/ff-src" "$PWD/context-ff"
+          fi
+          if [ "${{ matrix.primary }}" = "true" ]; then
+            {
+              echo "tags<<EOF"
+              echo "kurzemnek/freefunnel:${FF_VERSION}"
+              echo "kurzemnek/freefunnel:latest"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "tags<<EOF"
+              echo "kurzemnek/freefunnel:${FF_VERSION}-${{ matrix.component }}"
+              echo "kurzemnek/freefunnel:${{ matrix.component }}"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push kurzemnek/freefunnel (${{ matrix.component }})
+        uses: docker/build-push-action@v6
+        with:
+          context: ./context-ff
+          file: ./context-ff/${{ matrix.dockerfile }}
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: |
+            org.opencontainers.image.title=FreeFunnel (${{ matrix.component }})
+            org.opencontainers.image.version=${{ env.FF_VERSION }}
+            org.opencontainers.image.url=https://kurzemnek.ru/tools/freefunnel
+            org.opencontainers.image.documentation=https://kurzemnek.ru/tools/freefunnel
+            org.opencontainers.image.source=https://github.com/kurzemnek/freefunnel
+            org.opencontainers.image.vendor=Valery Kurzemnek (kurzemnek.ru)
+            org.opencontainers.image.licenses=MIT
+          cache-from: type=gha,scope=freefunnel-${{ matrix.component }}
+          cache-to: type=gha,mode=max,scope=freefunnel-${{ matrix.component }}
+
+      - name: Sync Docker Hub Overview (README-freefunnel.md)
+        if: matrix.primary && hashFiles('current/README-freefunnel.md', 'current/dockerhub/README-freefunnel.md', 'context-ff/README.md') != ''
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: kurzemnek/freefunnel
+          short-description: "Self-hosted Telegram & MAX messenger funnels with /p/ mini-landings, Metrica yclid & MCP (MIT)"
+          readme-filepath: ${{ hashFiles('current/README-freefunnel.md') != '' && 'current/README-freefunnel.md' || (hashFiles('current/dockerhub/README-freefunnel.md') != '' && 'current/dockerhub/README-freefunnel.md' || 'context-ff/README.md') }}
