@@ -324,13 +324,14 @@ def resolve_iframe_context(config: MoySkladAppConfig, context_key: str | None) -
     if not isinstance(data, dict):
         return ContextCheckResult(verified=False, is_admin=False, mode="context_error")
 
-    # Check permissions.admin.view per MoySklad Vendor API 1.0 employee context model.
+    # Check permissions.admin.view per MoySklad Vendor API 1.0 employee context model
+    # (MoySklad returns {"admin": {"view": "ALL"}} for admins and {"view": "NO"} / null for non-admins).
     # Never persist or return fullName, email, uid, or accountId.
     perms = data.get("permissions")
     admin_view = False
     if isinstance(perms, dict):
         admin_block = perms.get("admin")
-        if isinstance(admin_block, dict) and admin_block.get("view") is True:
+        if isinstance(admin_block, dict) and admin_block.get("view") in (True, "ALL"):
             admin_view = True
     if admin_view:
         return ContextCheckResult(verified=True, is_admin=True, mode="admin_verified")

@@ -47,7 +47,7 @@ class _MockContextAPIHandler(BaseHTTPRequestHandler):
                     {
                         "uid": "admin@v173",
                         "fullName": "Sensitive Name Must Not Leak",
-                        "permissions": {"admin": {"view": True}},
+                        "permissions": {"admin": {"view": "ALL"}},
                     }
                 ).encode("utf-8")
             )
@@ -61,7 +61,7 @@ class _MockContextAPIHandler(BaseHTTPRequestHandler):
             raw = json.dumps(
                 {
                     "uid": "cashier@v173",
-                    "permissions": {"admin": {"view": False}},
+                    "permissions": {"admin": {"view": "NO"}},
                 }
             ).encode("utf-8")
             self.send_response(200)
